@@ -1,139 +1,478 @@
 <!doctype html>
-<html lang="zh" class="no-js dark">
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Haojun(Vincent) Gao</title>
-    <meta name="Description" content="Home Page of iissnan">
-    <script>(function (H) {
-        H.className = H.className.replace(/\bno-js\b/, 'js')
-    })(document.documentElement)</script>
-    <link rel="stylesheet" type="text/css" href="assets/css/main.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haojun (Vincent) Gao</title>
+  <meta name="description" content="Haojun (Vincent) Gao is a landscape photographer based in Beijing. Photographs, travel journals, and links.">
+  <meta name="author" content="Haojun (Vincent) Gao">
+  <link rel="canonical" href="https://vincentgaohj.com/">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Haojun (Vincent) Gao">
+  <meta property="og:title" content="Haojun (Vincent) Gao">
+  <meta property="og:description" content="Landscape photographer based in Beijing. Photographs, travel journals, and links.">
+  <meta property="og:url" content="https://vincentgaohj.com/">
+  <meta property="og:image" content="https://vincentgaohj.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snow-covered Himalayan peaks above a turquoise lake">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon_1.ico" sizes="any">
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/InterVariable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --ink: #111111;
+      --text: #555555;
+      --muted: #6d6d6d;
+      --faint: #8a8a8a;
+      --pill: #f6f6f6;
+      --pill-hover: #ececec;
+      --line: #e7e7e7;
+      --label-width: 115px;
+      --column-gap: 17px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "cv11", "ss01";
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .page {
+      width: min(calc(100% - 48px), 600px);
+      margin: 0 auto;
+      padding: 82px 0 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 55px;
+    }
+
+    /* ---------- Header ---------- */
+
+    .profile {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--column-gap);
+    }
+
+    .avatar {
+      flex: 0 0 auto;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.02);
+      transition: filter 0.45s ease;
+    }
+
+    .profile:hover .avatar,
+    .profile:focus-within .avatar {
+      filter: grayscale(0);
+    }
+
+    .profile-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      padding-top: 5px;
+    }
+
+    .profile h1 {
+      margin: 0;
+      padding: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .tagline {
+      margin: 4px 0 0;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 8px;
+      padding: 2px 10px 3px;
+      border-radius: 12px;
+      background: var(--pill);
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.6;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pill:hover {
+      background: var(--pill-hover);
+      color: var(--ink);
+    }
+
+    /* ---------- Sections ---------- */
+
+    .section h2 {
+      margin: 0 0 6px;
+      padding: 0;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .about {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .entries {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: var(--label-width) minmax(0, 1fr);
+      column-gap: var(--column-gap);
+      align-items: start;
+    }
+
+    .entry-meta {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .entry-main {
+      min-width: 0;
+    }
+
+    .entry-title {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 500;
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .entry-title:hover {
+      text-decoration: underline;
+    }
+
+    .entry-sub {
+      margin: 1px 0 0;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .arrow {
+      display: inline-block;
+      margin-left: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1;
+      transform: translateY(-2px);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    a:hover > .arrow,
+    a:hover .arrow,
+    .pill:hover .arrow {
+      color: var(--ink);
+      transform: translate(1px, -3px);
+    }
+
+    /* ---------- Gallery preview strip ---------- */
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-left: calc(var(--label-width) + var(--column-gap));
+    }
+
+    .thumbs a {
+      display: block;
+      height: 92px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #f2f2f2;
+    }
+
+    .thumbs img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+    }
+
+    .thumbs a:hover img {
+      transform: scale(1.045);
+    }
+
+    /* ---------- Elsewhere ---------- */
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 24px;
+      margin-top: 20px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      width: fit-content;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 500;
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Footer ---------- */
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 20px;
+      margin-top: -12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .footer a {
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(calc(100% - 40px), 600px);
+        padding-top: 56px;
+        padding-bottom: 40px;
+        gap: 44px;
+        --label-width: 94px;
+        --column-gap: 12px;
+      }
+
+      .profile {
+        padding-top: 2px;
+      }
+
+      .avatar {
+        width: 76px;
+        height: 76px;
+      }
+
+      .profile-copy {
+        padding-top: 0;
+      }
+
+      .profile h1 {
+        font-size: 18px;
+      }
+
+      .entry-title,
+      .text-link {
+        font-size: 15px;
+      }
+
+      .thumbs a {
+        height: 72px;
+      }
+
+      .entries,
+      .links {
+        margin-top: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar,
+      .pill,
+      .arrow,
+      .thumbs img {
+        transition: none;
+      }
+    }
+  </style>
 </head>
-
 <body>
-<div class="vi">
-    <!--<img src="https://tingxins.com/assets/images/avatar.jpg" style="border-radius:50%;width:100px;height:100px;">-->
-    <h1 class="animate-slide-in-down">浩峻 高</h1>
-    <div class="quote">
-        <span class="quote-line quote-line-start animate-slide-in-left"></span>
-        <span class="quote-icon quote-icon-start animate-slide-in-down">
-        <i class="icon icon-quotes-left"></i>
-      </span>
-        <p class="quote-content animate-slide-in-down">为天地立心，为生民立命，为往圣继绝学，为万世开太平。</p>
-        <p class="quote-author animate-slide-in-down">《横渠语录》—— <em>张载</em></p>
-        <p class="quote-content animate-slide-in-down">
-            To Ordain Conscience for Heaven and Earth; To Secure Life and Fortune for the People; To Carry on Lost Teachings of Ancient Sages; To Build Peace for Posterity.</p>
-        <p class="quote-author animate-slide-in-down"> —— <strong>Zhangzi Quanshu</strong></p>
-        <span class="quote-icon quote-icon-end animate-slide-in-up">
-        <i class="icon icon-quotes-right"></i>
-      </span>
-        <span class="quote-line quote-line-end animate-slide-in-right"></span>
-    </div>
-    <div class="links">
-        <a href="https://github.com/VincentGaoHJ" class="animate-init">GitHub</a>
-        <a href="https://www.linkedin.com/in/haojun-gao/" class="animate-init">LinkedIn</a>
-        <a href="https://www.instagram.com/vincent_gaohj/" class="animate-init">Instagram</a>
-        <a href="https://vincentgaohj.com/markdown-cv/" class="animate-init">CV/Resume</a>
-        <a href="web_preemption/preemption.html" class="animate-init">Preemption</a>
-        <p>
-            <a href="https://vincentgaohj.com/Blog/" class="animate-init"><strong>Personal Blog</strong></a>
-            <a href="http://www.gaohaojun.com/" class="animate-init"><strong>Photograph&nbsp;Gallery</strong></a>
-        </p>
-    </div>
-    <div class="location">
-      <span class="location-icon animate-slide-in-up">
-        <i class="icon icon-map-pin"></i>
-      </span>
-        <span class="location-text animate-slide-in-down">
-          BeiJing - China<br>
-            <a class="location-text" href="https://beian.miit.gov.cn/">蜀 ICP 备 18024794 号 - 1</a>
-        </span>
-    </div>
-    <div class="relocating">
-        Navigating to: <span class="relocate-location"></span>...
-    </div>
-</div>
+  <main class="page">
+    <header class="profile">
+      <img class="avatar" src="assets/img/avatar.webp" alt="Haojun Gao above a turquoise lake in the Himalayas" width="400" height="400">
+      <div class="profile-copy">
+        <h1>Haojun (Vincent) Gao</h1>
+        <p class="tagline">Landscape photographer in Beijing</p>
+        <a class="pill" href="https://gallery.vincentgaohj.com/" target="_blank" rel="noopener noreferrer">
+          Photography <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
 
-<script src="assets/vendors/jquery-3.3.1.min.js"></script>
-<script>
-    $(function () {
-        var SLIDE_IN_DOWN = {opacity: 1, top: 0};
-        var SLIDE_IN_UP = {opacity: 1, bottom: 0};
-        var SLIDE_IN_LEFT = {left: 0};
-        var SLIDE_IN_RIGHT = {right: 0};
+    <section class="section" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p class="about">I’m a landscape photographer based in Beijing, China. I’m lucky to travel the world, documenting this beautiful planet of ours. This is my front door to the photographs, stories, and other things I make along the way.</p>
+    </section>
 
-        registerCheatCode();
-        executeAnimations();
+    <section class="section" aria-labelledby="photographs-title">
+      <h2 id="photographs-title">Photographs</h2>
 
-        function executeAnimations() {
-            $.when()
-                .then(animateTitle)
-                .then(animateQuote)
-                .then(animateLinks)
-                .then(animateLocation);
-        }
+      <div class="entries">
+        <div class="entry">
+          <p class="entry-meta">23 photos</p>
+          <div class="entry-main">
+            <a class="entry-title" href="https://gallery.vincentgaohj.com/gallery/tibet" target="_blank" rel="noopener noreferrer">Northern Side of the Himalayas <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="entry-sub">Tibet, China</p>
+          </div>
+        </div>
 
-        function animateTitle() {
-            return animate('h1', SLIDE_IN_DOWN);
-        }
+        <div class="entry">
+          <p class="entry-meta">3 photos</p>
+          <div class="entry-main">
+            <a class="entry-title" href="https://gallery.vincentgaohj.com/gallery/beijing" target="_blank" rel="noopener noreferrer">China’s Capital <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="entry-sub">Beijing, China</p>
+          </div>
+        </div>
 
-        function animateQuote() {
-            return $.when(
-                animate('.quote-line-start', SLIDE_IN_LEFT),
-                animate('.quote-line-end', SLIDE_IN_RIGHT),
-                animate('.quote-icon-start', SLIDE_IN_DOWN),
-                animate('.quote-icon-end', SLIDE_IN_UP)
-            )
-                .then(function () {
-                    return animate('.quote-content', SLIDE_IN_DOWN);
-                })
-                .then(function () {
-                    return animate('.quote-author', SLIDE_IN_DOWN);
-                });
-        }
+        <div class="entry">
+          <p class="entry-meta">3 photos</p>
+          <div class="entry-main">
+            <a class="entry-title" href="https://gallery.vincentgaohj.com/gallery/genyen" target="_blank" rel="noopener noreferrer">The Heart of the Hengduan Mountain Range <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="entry-sub">Genyen, Sichuan</p>
+          </div>
+        </div>
 
-        function animateLinks() {
-            var DELAY_STEP = 200;
-            var elements = $('.links a');
-            var concurrent = $.makeArray(elements)
-                .map(function (element, index) {
-                    return animate(element, SLIDE_IN_DOWN, index * DELAY_STEP);
-                });
+        <div class="thumbs" aria-label="Photograph previews">
+          <a href="https://gallery.vincentgaohj.com/gallery/tibet" target="_blank" rel="noopener noreferrer" aria-label="View the Tibet gallery">
+            <img src="assets/img/gallery-tibet.webp" alt="" width="640" height="348" loading="lazy">
+          </a>
+          <a href="https://gallery.vincentgaohj.com/gallery/beijing" target="_blank" rel="noopener noreferrer" aria-label="View the Beijing gallery">
+            <img src="assets/img/gallery-beijing.webp" alt="" width="640" height="360" loading="lazy">
+          </a>
+          <a href="https://gallery.vincentgaohj.com/gallery/genyen" target="_blank" rel="noopener noreferrer" aria-label="View the Genyen gallery">
+            <img src="assets/img/gallery-genyen.webp" alt="" width="640" height="427" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
 
-            return $.when.apply($, concurrent);
-        }
+    <section class="section" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing</h2>
 
-        function animateLocation() {
-            return $.when(
-                animate('.location-icon', SLIDE_IN_UP),
-                animate('.location-text', SLIDE_IN_DOWN)
-            );
-        }
+      <div class="entries">
+        <div class="entry">
+          <p class="entry-meta">Dec 2026</p>
+          <div class="entry-main">
+            <a class="entry-title" href="https://gallery.vincentgaohj.com/blog/tibet-2026" target="_blank" rel="noopener noreferrer" lang="zh-CN">西藏行纪：冬日的喜马拉雅边境线 <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="entry-sub">Tibet, China</p>
+          </div>
+        </div>
 
-        function animate(selector, properties, delay, options) {
-            delay = delay || 0;
-            return $(selector).delay(delay)
-                .animate(properties, options)
-                .promise();
-        }
+        <div class="entry">
+          <p class="entry-meta">May 2025</p>
+          <div class="entry-main">
+            <a class="entry-title" href="https://gallery.vincentgaohj.com/blog/japan-wakayama-kumano-kudo" target="_blank" rel="noopener noreferrer" lang="zh-CN">日本行纪：熊野，大阪，京都 <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="entry-sub">Kumano, Osaka &amp; Kyoto, Japan</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        function registerCheatCode() {
-            $(document.body).on('keydown', function (event) {
-                var KEY_B = 66;
+    <section class="section" aria-labelledby="elsewhere-title">
+      <h2 id="elsewhere-title">Elsewhere</h2>
 
-                if (event.which === KEY_B) {
-                    $('.relocate-location').text('Bookmark Page');
-                    $('.relocating').css('opacity', 1);
+      <div class="links">
+        <a class="text-link" href="https://github.com/VincentGaoHJ" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://www.linkedin.com/in/haojun-gao/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://www.instagram.com/vincent_gaohj/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://vincentgaohj.com/markdown-cv/" target="_blank" rel="noopener noreferrer">CV / Resume <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://vincentgaohj.com/Blog/" target="_blank" rel="noopener noreferrer">Personal Blog <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="web_preemption/preemption.html">Preemption <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="mailto:vincentgaohj@gmail.com">Email <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
-                    window.setTimeout(function () {
-                        window.location.href = '/bookmarks.html';
-                    }, 1000);
-                }
-            });
-        }
-    });
-</script>
+    <footer class="footer">
+      <span>© 2026 Haojun (Vincent) Gao</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备18024794号-1</a>
+    </footer>
+  </main>
 </body>
 </html>
