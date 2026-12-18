@@ -1,4 +1,4 @@
 # Image notes
 
-- `avatar.webp` — AI-generated editorial portrait (Sana via Pollinations.AI, December 2026), cropped to a square and exported as WebP. This is a synthetic image, not a photograph of Haojun Gao.
+- `avatar.webp` — cropped from the user-provided cover photo (封面.jpg): a 480 × 480 square around the head and shoulders.
 - `og.jpg` — Himalayan landscape used for social sharing previews.
